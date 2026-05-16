@@ -128,14 +128,24 @@
 
     // 计算位置
     requestAnimationFrame(function() {
-      var selectionRect = window.getSelection().getRangeAt(0).getBoundingClientRect();
-      var popupWidth = Math.min(360, Math.max(200, selectionRect.width + 40));
-      var popupHeight = popup.offsetHeight || 200;
-      var pos = getPopupPosition(selectionRect, popupWidth, popupHeight);
+      if (!popupContainer) return;
+      try {
+        var selection = window.getSelection();
+        if (!selection || !selection.rangeCount) {
+          dismissPopup();
+          return;
+        }
+        var selectionRect = selection.getRangeAt(0).getBoundingClientRect();
+        var popupWidth = Math.min(360, Math.max(200, selectionRect.width + 40));
+        var popupHeight = popup.offsetHeight || 200;
+        var pos = getPopupPosition(selectionRect, popupWidth, popupHeight);
 
-      popupContainer.style.left = pos.left + 'px';
-      popupContainer.style.top = pos.top + 'px';
-      popup.style.width = popupWidth + 'px';
+        popupContainer.style.left = pos.left + 'px';
+        popupContainer.style.top = pos.top + 'px';
+        popup.style.width = popupWidth + 'px';
+      } catch (e) {
+        dismissPopup();
+      }
     });
 
     // 点击弹窗外关闭
