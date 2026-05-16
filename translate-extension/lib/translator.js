@@ -11,7 +11,20 @@ const SYSTEM_PROMPT = '你是一个专业的英译中翻译助手。将用户输
  * @param {function(string)} callbacks.onError - 发生错误，参数为错误消息
  * @param {AbortSignal} callbacks.signal - 用于取消请求
  */
+function isAbort(err) {
+  return err && err.name === 'AbortError';
+}
+
 async function translateStream(text, apiKey, { onChunk, onDone, onError, signal }) {
+  if (!text || !text.trim()) {
+    onError('请输入待翻译的文本');
+    return;
+  }
+  if (!apiKey) {
+    onError('请先设置 API Key');
+    return;
+  }
+
   let response;
   try {
     response = await fetch(DEEPSEEK_API_URL, {
@@ -31,7 +44,7 @@ async function translateStream(text, apiKey, { onChunk, onDone, onError, signal 
       signal
     });
   } catch (err) {
-    if (err.name === 'AbortError') return;
+    if (isAbort(err)) return;
     onError('网络连接失败，请稍后重试');
     return;
   }
@@ -50,6 +63,11 @@ async function translateStream(text, apiKey, { onChunk, onDone, onError, signal 
       }
     } catch (e) { /* 使用默认错误信息 */ }
     onError(errorMsg);
+    return;
+  }
+
+  if (!response.body) {
+    onError('服务器返回了空响应');
     return;
   }
 
@@ -88,7 +106,7 @@ async function translateStream(text, apiKey, { onChunk, onDone, onError, signal 
 
     onDone();
   } catch (err) {
-    if (err.name === 'AbortError') return;
+    if (isAbort(err)) return;
     onError('翻译中断，请重试');
   }
 }
