@@ -1,0 +1,125 @@
+:host {
+  all: initial;
+}
+
+.popup {
+  position: absolute;
+  z-index: 2147483647;
+  max-width: 360px;
+  min-width: 200px;
+  background: #1e1e2e;
+  border: 1px solid #45475a;
+  border-radius: 10px;
+  padding: 16px;
+  font-family: system-ui, -apple-system, sans-serif;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  animation: popupIn 0.2s ease-out;
+}
+
+@keyframes popupIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.popup-label {
+  font-size: 10px;
+  color: #6c7086;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.popup-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.popup-btn {
+  background: none;
+  border: none;
+  color: #6c7086;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px;
+  line-height: 1;
+}
+
+.popup-btn:hover {
+  color: #cdd6f4;
+}
+
+.original-text {
+  color: #cdd6f4;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 8px;
+  background: rgba(205, 214, 244, 0.05);
+  border-radius: 6px;
+  margin-bottom: 12px;
+  word-break: break-word;
+}
+
+.model-badge {
+  font-size: 9px;
+  color: #a6e3a1;
+  background: rgba(166, 227, 161, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: auto;
+}
+
+.translation-text {
+  color: #f5c2e7;
+  font-size: 15px;
+  line-height: 1.5;
+  padding: 8px;
+  background: rgba(245, 194, 231, 0.05);
+  border-radius: 6px;
+  min-height: 24px;
+  word-break: break-word;
+}
+
+.translation-text.error {
+  color: #f38ba8;
+}
+
+.loading-dots {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background: #585b70;
+  border-radius: 50%;
+  animation: dotPulse 0.65s ease-in-out infinite;
+}
+
+.dot:nth-child(2) { animation-delay: 0.15s; }
+.dot:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.settings-link {
+  color: #89b4fa;
+  cursor: pointer;
+  text-decoration: underline;
+}
