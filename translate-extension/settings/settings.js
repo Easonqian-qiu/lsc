@@ -7,6 +7,10 @@
 
   // 加载已保存的 Key
   chrome.storage.local.get('apiKey', function(result) {
+    if (chrome.runtime.lastError) {
+      showStatus('读取设置失败', 'error');
+      return;
+    }
     if (result.apiKey) {
       apiKeyInput.value = result.apiKey;
     }
@@ -27,6 +31,10 @@
     }
 
     chrome.storage.local.set({ apiKey: key }, function() {
+      if (chrome.runtime.lastError) {
+        showStatus('保存失败: ' + chrome.runtime.lastError.message, 'error');
+        return;
+      }
       showStatus('API Key 已保存', 'success');
     });
   });
