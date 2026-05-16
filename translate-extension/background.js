@@ -9,6 +9,9 @@ chrome.runtime.onConnect.addListener(function(port) {
   port.onMessage.addListener(function(msg) {
     if (msg.type !== 'translate') return;
 
+    if (abortController) {
+      abortController.abort();
+    }
     abortController = new AbortController();
 
     chrome.storage.local.get('apiKey', function(result) {
